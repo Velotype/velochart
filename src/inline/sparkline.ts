@@ -50,7 +50,9 @@ export const Sparkline: FunctionComponent<SparklineAttrsType> = function(attrs: 
         class: "vtc-chart-svg",
         width, height, viewBox: `0 0 ${width} ${height}`, role: "img"
     })
-    svg.setAttribute("style", `width:${width}px;height:${height}px;`)
+    // Through CSSOM, never a style attribute, which a page's Content-Security-Policy may refuse
+    svg.style.width = `${width}px`
+    svg.style.height = `${height}px`
     if (attrs.ariaLabel !== undefined) {
         svg.setAttribute("aria-label", attrs.ariaLabel)
     } else {
